@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokédex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">Pokédex</div>
+  <p>Busca cualquier Pokémon por nombre o número</p>
+</header>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="Ej: pikachu, charizard, 25…"/>
+  <button onclick="fetchPokemon()">Buscar</button>
+</div>
+
+<button class="random-btn" onclick="fetchRandom()">🎲 Pokémon aleatorio</button>
+
+<p class="error" id="errorMsg"></p>
+
+<div class="loader" id="loader">
+  <div class="pokeball"></div>
+  <span>Buscando en la Pokédex…</span>
+</div>
+
+<div class="poke-card" id="pokeCard">
+  <div class="pc-inner">
+    <div class="pc-header">
+      <div>
+        <div class="pc-num" id="pcNum"></div>
+        <div class="pc-name" id="pcName"></div>
+        <div class="pc-types" id="pcTypes"></div>
+      </div>
+    </div>
+    <div class="pc-sprite-wrap">
+      <img class="pc-sprite" id="pcSprite" src="" alt=""/>
+    </div>
+
+    <div class="pc-tabs">
+      <div class="pc-tab active" data-tab="info">📋 Info</div>
+      <div class="pc-tab" data-tab="stats">📊 Stats</div>
+      <div class="pc-tab" data-tab="moves">⚔️ Movimientos</div>
+      <div class="pc-tab" data-tab="abilities">✨ Habilidades</div>
+    </div>
+
+    <div class="pc-content">
+      <div class="pc-section active" id="tab-info">
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Altura</div>
+            <div class="info-value" id="pcHeight">—</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Peso</div>
+            <div class="info-value" id="pcWeight">—</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Experiencia base</div>
+            <div class="info-value" id="pcExp">—</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Felicidad base</div>
+            <div class="info-value" id="pcHappy">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc-section" id="tab-stats">
+        <div id="statsContainer"></div>
+      </div>
+
+      <div class="pc-section" id="tab-moves">
+        <div class="moves-grid" id="movesContainer"></div>
+      </div>
+
+      <div class="pc-section" id="tab-abilities">
+        <div class="abilities-wrap" id="abilitiesContainer"></div>
+      </div>
+    </div>
+
+    <div class="pc-footer" id="pcFooter"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>App del Clima</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <h1>Clima<span>Now</span></h1>
+  <p>Temperatura actual en cualquier ciudad del mundo</p>
+</header>
+
+<div class="api-notice" id="apiNotice">
+  ⚠️ Necesitas una API key gratuita de <a href="https://openweathermap.org/api" target="_blank">OpenWeatherMap</a>.
+  Regístrate, copia tu key y pégala aquí:
+  <div class="api-key-input-wrap">
+    <input type="text" id="apiKeyInput" placeholder="Pega tu API key aquí…"/>
+    <button onclick="saveKey()">Guardar</button>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="cityInput" placeholder="Ej: Bogotá, Londres, Tokio…" />
+  <button onclick="fetchWeather()">Buscar</button>
+</div>
+
+<p class="error" id="errorMsg"></p>
+
+<div class="loader" id="loader">
+  <div class="spinner"></div>
+  <span>Consultando clima…</span>
+</div>
+
+<div class="weather-card" id="weatherCard">
+  <div class="wc-inner">
+    <div class="wc-top">
+      <div class="wc-location" id="wcCity"></div>
+      <div class="wc-date" id="wcDate"></div>
+      <div class="wc-icon" id="wcIcon"></div>
+    </div>
+    <div class="wc-temp-row">
+      <div class="wc-temp" id="wcTemp"></div>
+      <div class="wc-temp-unit">°C</div>
+      <div class="wc-feels" id="wcFeels"></div>
+    </div>
+    <div class="wc-desc" id="wcDesc"></div>
+    <div class="wc-stats">
+      <div class="wc-stat">
+        <span class="wc-stat-label">💧 Humedad</span>
+        <span class="wc-stat-value" id="wcHumidity">—</span>
+        <span class="wc-stat-sub">Porcentaje relativo</span>
+      </div>
+      <div class="wc-stat">
+        <span class="wc-stat-label">💨 Viento</span>
+        <span class="wc-stat-value" id="wcWind">—</span>
+        <span class="wc-stat-sub">Kilómetros por hora</span>
+      </div>
+      <div class="wc-stat">
+        <span class="wc-stat-label">👁️ Visibilidad</span>
+        <span class="wc-stat-value" id="wcVisibility">—</span>
+        <span class="wc-stat-sub">Kilómetros</span>
+      </div>
+      <div class="wc-stat">
+        <span class="wc-stat-label">🌡️ Min / Max</span>
+        <span class="wc-stat-value" id="wcMinMax">—</span>
+        <span class="wc-stat-sub">Temperatura del día</span>
+      </div>
+    </div>
+    <div class="wc-footer" id="wcFooter"></div>
+  </div>
+</div>
+
+<div class="recent-wrap" id="recentWrap" style="display:none">
+  <div class="recent-label">Búsquedas recientes</div>
+  <div class="recent-chips" id="recentChips"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
